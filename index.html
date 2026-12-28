@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="PriceFinder helps shoppers compare product offers. UK-first price comparison project.">
+  <title>PriceFinder — Compare before you buy</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    :root{color-scheme:light;--ink:#142033;--muted:#657286;--line:#e4e9f0;--bg:#f5f7fb;--blue:#2457d6;--green:#087f5b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{background:#101827;color:white;padding:22px 18px 28px} .wrap{max-width:850px;margin:auto}
+    .brand{font-size:24px;font-weight:800;letter-spacing:-.6px}.brand span{color:#8fb1ff}
+    .tag{color:#c8d3e4;margin:6px 0 0;font-size:14px}
+    main{padding:18px;max-width:850px;margin:auto}.notice{background:#fff8df;border:1px solid #f1d98b;border-radius:12px;padding:12px 14px;font-size:13px;color:#684e00;margin-bottom:16px}
+    .search{display:flex;gap:8px;margin:16px 0}.search input{min-width:0;flex:1;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:white}
+    button{border:0;border-radius:12px;background:var(--blue);color:white;padding:12px 16px;font-weight:700;font-size:15px}
+    .chips{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}.chips button{white-space:nowrap;background:white;color:var(--ink);border:1px solid var(--line);font-weight:600}.chips button.active{background:#eaf0ff;border-color:#9eb7ff;color:#1746b5}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.sectionhead h2{font-size:18px;margin:0}
+    .sort{padding:9px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+    .product{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:10px}
+    .category{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}.product h3{font-size:17px;margin:3px 0}.sub{font-size:13px;color:var(--muted)}
+    .price{text-align:right;font-size:21px;font-weight:800;white-space:nowrap}.price small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+    .offer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+    .demo{color:#8a5b00;font-size:11px;font-weight:700}.pill{background:#e8f6ef;color:#087f5b;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700}
+    .empty{padding:28px;text-align:center;color:var(--muted);background:white;border-radius:12px}
+    footer{padding:25px 18px 40px;text-align:center;color:var(--muted);font-size:13px}footer a{color:var(--blue);margin:0 7px}
+    @media(min-width:650px){main{padding-top:26px}.product{padding:18px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Price<span>Finder</span></div><p class="tag">Compare before you buy. A UK-first shopping comparison project.</p></div></header>
+<main>
+  <div class="notice"><strong>Preview version:</strong> Prices and retailers shown here are fictional examples for testing only. They are not live offers and should not be used to make a purchase decision.</div>
+  <div class="search"><input id="q" type="search" placeholder="Search products…" aria-label="Search products"><button id="searchBtn">Search</button></div>
+  <div class="chips" id="categories">
+    <button class="active" data-cat="All">All</button><button data-cat="Electronics">Electronics</button><button data-cat="Home">Home</button><button data-cat="Fashion">Fashion</button><button data-cat="Sports">Sports</button><button data-cat="Beauty">Beauty</button>
+  </div>
+  <div class="sectionhead"><h2>Example comparisons</h2><select class="sort" id="sort" aria-label="Sort products"><option value="low">Lowest example price</option><option value="name">Product name</option></select></div>
+  <section id="results" aria-live="polite"></section>
+  <p class="sub">We're building retailer partnerships. Live retailer feeds will only be added after the relevant approvals and permissions are in place.</p>
+</main>
+<footer>
+  <div>© <span id="year"></span> PriceFinder</div>
+  <p><a href="privacy.html">Privacy</a><a href="affiliate-disclosure.html">Affiliate disclosure</a><a href="mailto:pricefinder.ukteam@gmail.com">Contact</a></p>
+</footer>
+<script>
+const products=[
+ {name:"Wireless headphones",cat:"Electronics",offers:[["Example Retailer A",49.99],["Example Retailer B",54.99]]},
+ {name:"Everyday blender",cat:"Home",offers:[["Example Retailer A",29.99],["Example Retailer C",34.50]]},
+ {name:"Running shoes",cat:"Sports",offers:[["Example Retailer B",64.00],["Example Retailer C",59.99]]},
+ {name:"Cotton T-shirt",cat:"Fashion",offers:[["Example Retailer A",12.00],["Example Retailer B",14.00]]},
+ {name:"Skincare gift set",cat:"Beauty",offers:[["Example Retailer C",22.50],["Example Retailer A",24.00]]}
+];
+let category="All";
+function render(){
+ const q=document.getElementById("q").value.trim().toLowerCase();
+ let rows=products.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(q));
+ if(document.getElementById("sort").value==="low") rows.sort((a,b)=>Math.min(...a.offers.map(x=>x[1]))-Math.min(...b.offers.map(x=>x[1])));
+ else rows.sort((a,b)=>a.name.localeCompare(b.name));
+ const root=document.getElementById("results");
+ root.innerHTML=rows.length?rows.map(p=>{
+  const best=[...p.offers].sort((a,b)=>a[1]-b[1])[0];
+  return `<article class="product"><div><div class="category">${p.cat}</div><h3>${p.name}</h3><div class="sub">${p.offers.length} example retailer listings</div></div><div class="price">£${best[1].toFixed(2)}<small>lowest example price</small></div><div class="offer"><span>${best[0]} <span class="demo">· DEMO DATA</span></span><span class="pill">Example only</span></div></article>`;
+ }).join(""):'<div class="empty">No example products match that search.</div>';
+}
+document.getElementById("searchBtn").addEventListener("click",render);
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+document.querySelectorAll("#categories button").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;document.querySelectorAll("#categories button").forEach(x=>x.classList.toggle("active",x===b));render()}));
+document.getElementById("year").textContent=new Date().getFullYear();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+render();
+</script>
+</body></html>

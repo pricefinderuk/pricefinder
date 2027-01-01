@@ -1,9 +1,9 @@
 {
-  "name": "PriceFinder",
+  "name": "PriceFinder UK",
   "short_name": "PriceFinder",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f7fb",
+  "background_color": "#f4f6fa",
   "theme_color": "#10233f",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }

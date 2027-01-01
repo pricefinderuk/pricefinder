@@ -2,87 +2,103 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10233f">
-<title>PriceFinder – Compare prices</title>
-<meta name="description" content="Compare products and prices across retailers with PriceFinder.">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>PriceFinder UK — Compare prices</title>
 <style>
-:root{--navy:#10233f;--blue:#1769aa;--orange:#f28a22;--ink:#172235;--muted:#65748a;--line:#e4eaf1;--bg:#f4f7fb;--white:#fff;--green:#16845b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:var(--navy);color:white;padding:22px 18px 26px}
-.wrap{max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:13px;background:var(--orange);display:grid;place-items:center;font-size:25px;font-weight:900;color:white}.brand h1{font-size:25px;margin:0;letter-spacing:-.6px}.brand h1 span{color:#ffad52}
-.tagline{color:#d4deea;margin:8px 0 18px;font-size:14px}
-.searchrow{display:flex;gap:9px}.searchrow input{min-width:0;flex:1;border:0;border-radius:12px;padding:15px 14px;font:inherit;font-size:16px}.searchrow button,.primary{border:0;background:var(--orange);color:#1b2430;font-weight:800;border-radius:12px;padding:0 18px;font:inherit;cursor:pointer}
-main{padding:18px 14px 50px}.notice{background:#fff7e9;border:1px solid #f4d7a8;color:#75501d;padding:11px 13px;border-radius:12px;font-size:13px;margin-bottom:17px}
-.toolbar{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:15px 0}
-h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
-.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;margin-bottom:7px}
-.cat{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
-.cat.active{background:var(--navy);border-color:var(--navy);color:white}
-.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-select,.smallinput{border:1px solid var(--line);border-radius:10px;background:white;padding:10px 11px;font:inherit;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat( auto-fit,minmax(235px,1fr));gap:13px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #10233f08;display:flex;flex-direction:column;gap:9px}
-.productpic{height:115px;border-radius:12px;background:linear-gradient(135deg,#f1f5fa,#e8eef6);display:grid;place-items:center;font-size:46px}
-.pill{font-size:11px;font-weight:700;letter-spacing:.2px;color:#815018;background:#fff1dc;padding:4px 8px;border-radius:99px;width:max-content}
-.card h3{font-size:16px;margin:0}.retailer{color:var(--muted);font-size:13px}.price{font-size:25px;font-weight:850;color:var(--navy);letter-spacing:-.6px}.delivery{font-size:12px;color:var(--muted)}.total{font-size:13px;font-weight:700}
-.cardactions{display:flex;gap:8px;margin-top:auto;padding-top:4px}.cardactions button{flex:1;border:1px solid var(--line);background:white;padding:9px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.cardactions .save{color:var(--blue)}
-.empty{background:white;border:1px dashed #cbd5e1;padding:30px;text-align:center;border-radius:15px;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
-dialog{border:0;border-radius:16px;max-width:440px;width:calc(100% - 28px);padding:20px;box-shadow:0 20px 70px #10233f44}dialog::backdrop{background:#07132699}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead button{border:0;background:#edf2f7;border-radius:8px;padding:7px 10px}
-@media(max-width:480px){.searchrow button{padding:0 13px}.brand h1{font-size:23px}.toolbar{align-items:flex-start}.controls{width:100%}.controls select{flex:1}}
+:root{--navy:#10233f;--orange:#ff8a24;--ink:#172033;--muted:#687386;--line:#e5e9f0;--bg:#f4f6fa;--green:#087b48}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:20px 16px 22px}header .brand{font-weight:850;font-size:25px;letter-spacing:-.7px}header .brand span{color:var(--orange)}header p{margin:5px 0 0;color:#d9e2ef;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px}.notice{background:#fff7e9;border:1px solid #f4d6a7;border-radius:12px;padding:11px 13px;color:#71430c;font-size:12px;margin-bottom:14px}
+.searchrow{display:flex;gap:8px;margin-bottom:12px}.searchrow input{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:16px;background:white}.searchrow button,.pill{border:0;border-radius:12px;background:var(--orange);color:#241504;font-weight:750;padding:0 16px}
+.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.pill{white-space:nowrap;padding:8px 12px;background:#e7ebf2;color:#304057;font-size:12px}.pill.active{background:var(--navy);color:#fff}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 12px}.toolbar strong{font-size:14px}.toolbar select{border:1px solid var(--line);border-radius:9px;padding:8px;background:#fff;color:var(--ink)}
+.product{background:#fff;border:1px solid var(--line);border-radius:16px;margin:0 0 13px;overflow:hidden;box-shadow:0 2px 8px #10233f08}.producttop{display:flex;gap:12px;padding:14px;align-items:center}.emoji{width:58px;height:58px;flex:0 0 58px;border-radius:14px;background:#f0f3f8;display:grid;place-items:center;font-size:30px}.product h2{font-size:16px;line-height:1.25;margin:0 0 4px}.meta{font-size:12px;color:var(--muted)}.count{margin-left:auto;align-self:flex-start;background:#eef2f7;border-radius:20px;padding:5px 8px;font-size:11px;color:#46546a;white-space:nowrap}
+.offers{border-top:1px solid var(--line)}.offer{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 14px;border-bottom:1px solid #eef0f4}.offer:last-child{border-bottom:0}.offer.best{background:#effaf4}.shop{font-weight:750;font-size:14px}.delivery{font-size:12px;color:var(--muted);margin-top:3px}.price{text-align:right;font-weight:850;font-size:17px;white-space:nowrap}.total{font-size:11px;color:var(--muted);font-weight:500}.besttag{display:inline-block;margin-top:4px;background:#d6f2e2;color:#075c35;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:800}.actions{padding:10px 14px;background:#fbfcfe;border-top:1px solid #eef0f4;display:flex;justify-content:space-between;align-items:center}.actions button{background:white;border:1px solid #dce2eb;border-radius:9px;padding:8px 10px;color:var(--navy);font-weight:700}.empty{padding:25px;text-align:center;color:var(--muted);background:#fff;border-radius:14px}
+footer{max-width:760px;margin:18px auto;padding:0 16px 30px;color:var(--muted);font-size:11px}
+.dialog{position:fixed;inset:0;background:#07132699;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.dialog.open{display:flex}.sheet{background:white;border-radius:18px 18px 14px 14px;max-width:600px;width:100%;max-height:85vh;overflow:auto;padding:18px}.sheet h2{margin:0 0 8px}.sheet p{color:var(--muted);font-size:13px}.sheet button{border:0;background:var(--navy);color:white;border-radius:10px;padding:11px 15px;font-weight:700}
+@media(min-width:600px){.dialog{align-items:center}.producttop{padding:16px}.offer{padding:13px 16px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="brand"><div class="mark">£</div><h1>Price<span>Finder</span></h1></div>
-  <p class="tagline">Find it. Compare it. Pay less.</p>
-  <div class="searchrow"><input id="search" type="search" placeholder="Search products, brands or shops…" aria-label="Search products"><button id="searchBtn">Search</button></div>
-</div></header>
-<main class="wrap">
-  <div class="notice"><strong>Preview version:</strong> These are sample products and illustrative prices, not live retailer offers. Live prices and affiliate links will be added after retailer feed integration.</div>
-  <div class="toolbar"><div><h2>Explore products</h2><div class="muted" id="resultCount">Showing sample offers</div></div><div class="controls"><select id="sort" aria-label="Sort products"><option value="total">Lowest total price</option><option value="price">Lowest item price</option><option value="name">Name A–Z</option></select><button class="smallinput" id="favouritesBtn">♡ Favourites</button></div></div>
-  <nav class="categories" id="categories" aria-label="Product categories"></nav>
-  <section class="grid" id="products"></section>
+<header><div class="brand">Price<span>Finder</span></div><p>Compare offers. See the full price. Shop smarter.</p></header>
+<main>
+<div class="notice"><strong>Preview version:</strong> retailer offers and prices below are sample data for testing. They are not live prices or current retailer listings.</div>
+<div class="searchrow"><input id="search" type="search" placeholder="Search products…" aria-label="Search products"><button id="clear">Clear</button></div>
+<div class="filters" id="filters"></div>
+<div class="toolbar"><strong id="resultCount">Products</strong><select id="sort" aria-label="Sort products"><option value="saving">Best cheapest offer</option><option value="name">Product name</option><option value="offers">Most retailer offers</option></select></div>
+<div id="products"></div>
 </main>
-<footer>PriceFinder · UK preview · Prices shown are illustrative demonstration data.</footer>
-<dialog id="compareDialog"><div class="dialoghead"><h2>Compare offer</h2><button id="closeDialog">Close</button></div><div id="compareContent"></div></dialog>
+<footer>PriceFinder UK is an independent comparison project. Prices, availability and delivery costs must be checked with the retailer before purchase. Affiliate links are not connected in this preview.</footer>
+<div class="dialog" id="dialog" role="dialog" aria-modal="true"><div class="sheet"><h2 id="dialogTitle"></h2><div id="dialogBody"></div><button id="closeDialog">Close</button></div></div>
 <script>
-const data=[
-{id:1,name:"Wireless noise-cancelling headphones",brand:"SoundPeak",category:"Electronics",retailer:"Currys (demo)",price:79.99,delivery:0,emoji:"🎧"},
-{id:2,name:"4K Smart TV 50-inch",brand:"VisionPlus",category:"Electronics",retailer:"AO.com (demo)",price:299,delivery:4.99,emoji:"📺"},
-{id:3,name:"Cordless vacuum cleaner",brand:"HomeBright",category:"Home & Garden",retailer:"Very (demo)",price:119.99,delivery:0,emoji:"🧹"},
-{id:4,name:"Air fryer 5.5L",brand:"KitchenPro",category:"Home & Garden",retailer:"The Range (demo)",price:54.99,delivery:3.95,emoji:"🍟"},
-{id:5,name:"Daily skincare gift set",brand:"GlowLab",category:"Health & Beauty",retailer:"Boots (demo)",price:24.5,delivery:2.95,emoji:"🧴"},
-{id:6,name:"Running trainers",brand:"Stride",category:"Fashion",retailer:"Very (demo)",price:42,delivery:0,emoji:"👟"},
-{id:7,name:"Bluetooth speaker",brand:"SoundPeak",category:"Electronics",retailer:"Currys (demo)",price:34.99,delivery:2.99,emoji:"🔊"},
-{id:8,name:"Duvet set – double",brand:"SoftNest",category:"Home & Garden",retailer:"The Range (demo)",price:19.99,delivery:3.95,emoji:"🛏️"},
-{id:9,name:"Electric toothbrush",brand:"SmileCare",category:"Health & Beauty",retailer:"Boots (demo)",price:39.99,delivery:0,emoji:"🪥"},
-{id:10,name:"Kids' building set",brand:"BuildIt",category:"Toys & Games",retailer:"Very (demo)",price:27.5,delivery:2.99,emoji:"🧱"},
-{id:11,name:"Laptop 15-inch",brand:"Northstar",category:"Computers",retailer:"Currys (demo)",price:449,delivery:0,emoji:"💻"},
-{id:12,name:"Garden patio set",brand:"Outdoor Living",category:"Home & Garden",retailer:"The Range (demo)",price:159,delivery:9.99,emoji:"🪴"}
+const products = [
+ {id:"headphones-01",name:"Wireless Noise-Cancelling Headphones",category:"Electronics",emoji:"🎧",offers:[
+  {shop:"Currys",price:79.00,delivery:0,stock:"Sample offer"},
+  {shop:"Very",price:74.99,delivery:4.99,stock:"Sample offer"},
+  {shop:"AO.com",price:82.00,delivery:0,stock:"Sample offer"}]},
+ {id:"kettle-01",name:"1.7L Stainless Steel Kettle",category:"Home",emoji:"🫖",offers:[
+  {shop:"The Range",price:19.99,delivery:3.95,stock:"Sample offer"},
+  {shop:"Very",price:22.00,delivery:0,stock:"Sample offer"},
+  {shop:"Currys",price:21.99,delivery:0,stock:"Sample offer"}]},
+ {id:"skincare-01",name:"Daily Hydrating Face Moisturiser",category:"Beauty",emoji:"🧴",offers:[
+  {shop:"Boots",price:12.50,delivery:0,stock:"Sample offer"},
+  {shop:"Very",price:13.00,delivery:3.99,stock:"Sample offer"}]},
+ {id:"vacuum-01",name:"Cordless Stick Vacuum Cleaner",category:"Home",emoji:"🧹",offers:[
+  {shop:"AO.com",price:129.00,delivery:0,stock:"Sample offer"},
+  {shop:"Currys",price:124.99,delivery:4.99,stock:"Sample offer"},
+  {shop:"The Range",price:139.00,delivery:0,stock:"Sample offer"}]},
+ {id:"smartwatch-01",name:"Fitness Smartwatch",category:"Electronics",emoji:"⌚",offers:[
+  {shop:"Very",price:49.99,delivery:0,stock:"Sample offer"},
+  {shop:"Currys",price:54.99,delivery:0,stock:"Sample offer"}]},
+ {id:"storage-01",name:"Set of 3 Storage Boxes",category:"Garden & DIY",emoji:"📦",offers:[
+  {shop:"The Range",price:14.00,delivery:3.95,stock:"Sample offer"},
+  {shop:"Very",price:16.99,delivery:0,stock:"Sample offer"}]}
 ];
-const categories=["All","Electronics","Computers","Home & Garden","Health & Beauty","Fashion","Toys & Games","Sports","Baby","Food & Drink","DIY","Pets","Automotive","Books","Other"];
-let active="All",onlyFav=false,favs=JSON.parse(localStorage.getItem("pf-favs")||"[]");
-const $=id=>document.getElementById(id);
-function renderCategories(){ $("categories").innerHTML=categories.map(c=>`<button class="cat ${active===c?"active":""}" data-cat="${c}">${c}</button>`).join("");}
+const categories=["All","Electronics","Home","Beauty","Garden & DIY"];
+let category="All";
+const gbp=n=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(n);
+const total=o=>o.price+o.delivery;
+const cheapest=p=>p.offers.reduce((a,b)=>total(a)<=total(b)?a:b);
+const filters=document.getElementById("filters"), productsEl=document.getElementById("products");
+categories.forEach(c=>{const b=document.createElement("button");b.className="pill"+(c==="All"?" active":"");b.textContent=c;b.onclick=()=>{category=c;[...filters.children].forEach(x=>x.classList.toggle("active",x.textContent===c));render()};filters.appendChild(b)});
 function render(){
- const q=$("search").value.trim().toLowerCase();
- let items=data.filter(p=>(active==="All"||p.category===active)&&(!onlyFav||favs.includes(p.id))&&(!q||`${p.name} ${p.brand} ${p.category} ${p.retailer}`.toLowerCase().includes(q)));
- const sort=$("sort").value;items.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="price"?a.price-b.price:(a.price+a.delivery)-(b.price+b.delivery));
- $("resultCount").textContent=`${items.length} sample ${items.length===1?"offer":"offers"}${onlyFav?" · favourites":""}`;
- $("products").innerHTML=items.length?items.map(p=>`<article class="card"><div class="productpic" aria-hidden="true">${p.emoji}</div><span class="pill">DEMO OFFER</span><h3>${p.name}</h3><div class="retailer">${p.brand} · ${p.retailer}</div><div class="price">£${p.price.toFixed(2)}</div><div class="delivery">Delivery: ${p.delivery===0?"Free":"£"+p.delivery.toFixed(2)}</div><div class="total">Total: £${(p.price+p.delivery).toFixed(2)}</div><div class="cardactions"><button class="save" data-save="${p.id}">${favs.includes(p.id)?"♥ Saved":"♡ Save"}</button><button data-compare="${p.id}">Compare</button></div></article>`).join(""):`<div class="empty">No matching products found. Try another search or category.</div>`;
+ const q=document.getElementById("search").value.toLowerCase().trim(), sort=document.getElementById("sort").value;
+ let list=products.filter(p=>(category==="All"||p.category===category)&&(p.name.toLowerCase().includes(q)||p.offers.some(o=>o.shop.toLowerCase().includes(q))));
+ list.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="offers"?b.offers.length-a.offers.length:total(cheapest(a))-total(cheapest(b)));
+ document.getElementById("resultCount").textContent=`${list.length} product${list.length===1?"":"s"} found`;
+ productsEl.innerHTML="";
+ if(!list.length){productsEl.innerHTML='<div class="empty">No matching products. Try another search or category.</div>';return}
+ list.forEach(p=>{
+  const best=cheapest(p), card=document.createElement("section");card.className="product";
+  const top=document.createElement("div");top.className="producttop";
+  top.innerHTML=`<div class="emoji">${p.emoji}</div><div><h2>${p.name}</h2><div class="meta">${p.category} · ${p.offers.length} sample retailer offers</div></div><div class="count">${p.offers.length} shops</div>`;
+  const offers=document.createElement("div");offers.className="offers";
+  [...p.offers].sort((a,b)=>total(a)-total(b)).forEach(o=>{
+   const isBest=o===best, el=document.createElement("div");el.className="offer"+(isBest?" best":"");
+   el.innerHTML=`<div><div class="shop">${o.shop}</div><div class="delivery">Item ${gbp(o.price)} · Delivery ${o.delivery===0?"Free":gbp(o.delivery)}</div>${isBest?'<span class="besttag">CHEAPEST TOTAL</span>':""}</div><div class="price">${gbp(total(o))}<div class="total">total price</div></div>`;
+   offers.appendChild(el);
+  });
+  const actions=document.createElement("div");actions.className="actions";
+  actions.innerHTML=`<span class="meta">Lowest total: <strong>${gbp(total(best))}</strong></span><button type="button">Compare details</button>`;
+  actions.querySelector("button").onclick=()=>showDetails(p);
+  card.append(top,offers,actions);productsEl.appendChild(card);
+ });
 }
-$("categories").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(b){active=b.dataset.cat;onlyFav=false;renderCategories();render();}});
-$("products").addEventListener("click",e=>{
- let s=e.target.closest("[data-save]");if(s){let id=+s.dataset.save;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem("pf-favs",JSON.stringify(favs));render();}
- let c=e.target.closest("[data-compare]");if(c){let p=data.find(x=>x.id===+c.dataset.compare);$("compareContent").innerHTML=`<p><strong>${p.name}</strong></p><p>${p.retailer}</p><p>Item price: £${p.price.toFixed(2)}</p><p>Delivery: ${p.delivery===0?"Free":"£"+p.delivery.toFixed(2)}</p><h3>Total: £${(p.price+p.delivery).toFixed(2)}</h3><p class="muted">This is a demonstration offer. Retailer checkout links will appear when approved affiliate feeds are connected.</p>`;$("compareDialog").showModal();}
-});
-$("search").addEventListener("input",render);$("searchBtn").addEventListener("click",render);$("sort").addEventListener("change",render);
-$("favouritesBtn").addEventListener("click",()=>{onlyFav=!onlyFav;$("favouritesBtn").textContent=onlyFav?"Show all":"♡ Favourites";render();});
-$("closeDialog").addEventListener("click",()=>$("compareDialog").close());
-renderCategories();render();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
+function showDetails(p){
+ document.getElementById("dialogTitle").textContent=p.name;
+ const sorted=[...p.offers].sort((a,b)=>total(a)-total(b));
+ document.getElementById("dialogBody").innerHTML=`<p>All offers shown are sample data. Delivery is included in the total below.</p>`+sorted.map((o,i)=>`<p><strong>${i+1}. ${o.shop}</strong><br>Item price: ${gbp(o.price)}<br>Delivery: ${o.delivery===0?"Free":gbp(o.delivery)}<br><strong>Total: ${gbp(total(o))}</strong>${i===0?' · Cheapest sample offer':''}</p>`).join("");
+ document.getElementById("dialog").classList.add("open");
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+document.getElementById("clear").onclick=()=>{document.getElementById("search").value="";category="All";[...filters.children].forEach(x=>x.classList.toggle("active",x.textContent==="All"));render()};
+document.getElementById("closeDialog").onclick=()=>document.getElementById("dialog").classList.remove("open");
+document.getElementById("dialog").onclick=e=>{if(e.target.id==="dialog")e.currentTarget.classList.remove("open")};
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
+render();
 </script>
 </body></html>
